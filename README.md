@@ -1,6 +1,6 @@
 # 沫若工大行书
 
-浙江工业大学六字书法字标字体，字形取自 [`zjut-font.svg`](zjut-font.svg)。
+浙江工业大学六字书法字标字体，字形取自 [`zjut-font.svg`](zjut-font.svg)，校徽取自 [`zjut-logo.svg`](zjut-logo.svg)。
 
 ![效果预览](sample.png)
 
@@ -10,7 +10,7 @@
 | --- | --- |
 | 字体名 | 沫若工大行书 |
 | PostScript 名 | MoruoGongdaXingshu-Regular |
-| 版本 | 1.3 |
+| 版本 | 1.4 |
 | 字重 | Regular |
 | 成品 | `MoruoGongdaXingshu-Regular.ttf` / `.otf` |
 | 书写 | 郭沫若 |
@@ -27,10 +27,13 @@
 | 大 | U+5927 | 原有字形 |
 | 学 / 學 | U+5B66 / U+5B78 | 共用「学」字形 |
 | 空格 / 不断行空格 / 全角空格 | U+0020 / U+00A0 / U+3000 | 无轮廓，宽度 500 / 500 / 1000 |
+| 校徽 | U+F8FF | 私用区，与苹果 logo 相同码位 |
 
-6 个字形、3 个空白字符，共 11 个码位。`業`、`學` 目前复用简体轮廓，不包含繁体字形本身。
+7 个字形、3 个空白字符，共 12 个码位。`業`、`學` 目前复用简体轮廓，不包含繁体字形本身。
 
-字体只包含这六个字的字形和空白字符，不含拉丁字母、数字和标点；缺字时请设置回退字体。
+U+F8FF 是苹果系统用于显示 Apple logo 的私用区码位；本字体在该位置放的是校徽，只有使用本字体时才会显示校徽，其他字体仍可能显示苹果 logo 或方框。
+
+字体只包含这些字形和空白字符，不含拉丁字母、数字和标点；缺字时请设置回退字体。
 
 ## 安装
 
@@ -63,6 +66,7 @@
 
 ```sh
 uv run --with fonttools python make_chars.py
+uv run --with fonttools python prepare_logo.py
 ffpython build_font.py
 uv run --with fonttools python localize_names.py
 uv run --with pillow python render_sample.py

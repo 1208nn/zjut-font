@@ -1,5 +1,5 @@
 FAMILY = "沫若工大行书"
-VERSION = "1.3"
+VERSION = "1.4"
 PS_NAME = "MoruoGongdaXingshu-Regular"
 BASENAME = "MoruoGongdaXingshu"
 COPYRIGHT = "Copyright © 2026 1208nn（字体制作）；书写：郭沫若"

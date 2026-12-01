@@ -38,6 +38,12 @@ for simp, trad in (('业', '業'), ('学', '學')):
 f.selection.all()
 f.removeOverlap()
 
+# 校徽放在苹果 logo 使用的私用区码位 U+F8FF；轮廓方向由 prepare_logo.py 修正
+logo = f.createChar(0xF8FF, 'uniF8FF')
+logo.importOutlines('chars/logo.svg')
+logo.transform((0.9, 0, 0, 0.9, 50, 88))  # 900x900，顶部 880、底部 -20
+logo.width = 1000
+
 # 空白字符没有轮廓，只需要字宽：半角、不断行、全角
 for code, width, name in ((0x20, 500, 'space'), (0xA0, 500, 'uni00A0'), (0x3000, 1000, 'uni3000')):
     f.createChar(code, name).width = width
