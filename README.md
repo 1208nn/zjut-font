@@ -1,14 +1,64 @@
 # 沫若工大行书
 
-“浙江工业大学”六字书法字标字体。含 `業`（U+696D）、`學`（U+5B78）两个繁体码位，复用简体字形。
+浙江工业大学六字书法字标字体，字形取自 [`zjut-font.svg`](zjut-font.svg)。
 
-- `MoruoGongdaXingshu-Regular.ttf` / `.otf`：成品字体
-- `zjut-font.svg`：原始字标
-- `sample.png`：效果预览
+![效果预览](sample.png)
 
-## 构建
+## 字体信息
 
-需要 FontForge（提供 `ffpython`）和 [uv](https://docs.astral.sh/uv/)：
+| 项目 | 值 |
+| --- | --- |
+| 字体名 | 沫若工大行书 |
+| PostScript 名 | MoruoGongdaXingshu-Regular |
+| 版本 | 1.2 |
+| 字重 | Regular |
+| 成品 | `MoruoGongdaXingshu-Regular.ttf` / `.otf` |
+| 书写 | 郭沫若 |
+| 制作 | 1208nn |
+
+## 字符
+
+| 字符 | 码位 | 说明 |
+| --- | --- | --- |
+| 浙 | U+6D59 | 原有字形 |
+| 江 | U+6C5F | 原有字形 |
+| 工 | U+5DE5 | 原有字形 |
+| 业 / 業 | U+4E1A / U+696D | 共用「业」字形 |
+| 大 | U+5927 | 原有字形 |
+| 学 / 學 | U+5B66 / U+5B78 | 共用「学」字形 |
+
+6 个字形，共 8 个码位。`業`、`學` 目前复用简体轮廓，不包含繁体字形本身。
+
+字体只包含这六个字的字形，不含拉丁字母、数字和标点；缺字时请设置回退字体。
+
+## 安装
+
+- **Windows**：双击 TTF，或右键选择“安装”。
+- **macOS**：双击后用“字体册”安装。
+- **Linux**：
+
+  ```sh
+  mkdir -p ~/.local/share/fonts
+  cp MoruoGongdaXingshu-Regular.ttf ~/.local/share/fonts/
+  fc-cache -f
+  ```
+
+网页中使用：
+
+```css
+@font-face {
+  font-family: "沫若工大行书";
+  src: url("MoruoGongdaXingshu-Regular.ttf") format("truetype");
+}
+
+.logo {
+  font-family: "沫若工大行书", sans-serif;
+}
+```
+
+## 从源码构建
+
+依赖 [FontForge](https://fontforge.org/)（提供 `ffpython`）和 [uv](https://docs.astral.sh/uv/)（会自动安装 fontTools、Pillow）：
 
 ```sh
 uv run --with fonttools python make_chars.py
@@ -17,10 +67,10 @@ uv run --with fonttools python localize_names.py
 uv run --with pillow python render_sample.py
 ```
 
-`chars/` 和 `*.sfd` 是构建中间产物，已被 `.gitignore` 忽略。
+Windows 下 `ffpython` 通常位于 FontForge 安装目录的 `bin` 文件夹。`chars/` 和 `*.sfd` 是构建中间产物，已被 `.gitignore` 忽略。
 
-## 字体信息
+## 版权
 
-- 字体名：沫若工大行书
-- 版本：1.2
-- 书写：郭沫若；制作：1208nn
+- 书写：郭沫若
+- 字体制作：Copyright © 2026 1208nn
+- 书法作品与字体文件的权利归属不同，公开分发前请确认相关授权。
