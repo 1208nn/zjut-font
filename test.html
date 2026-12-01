@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>沫若工大行书 liga 测试</title>
+<style>
+  @font-face {
+    font-family: "MoruoLigaTest";
+    src: url("MoruoGongdaXingshu-Regular.ttf") format("truetype");
+  }
+  body {
+    margin: 40px;
+    font-family: system-ui, sans-serif;
+    color: #222;
+  }
+  h1 { font-size: 22px; }
+  p { max-width: 820px; line-height: 1.6; }
+  .row { margin: 24px 0; }
+  .label { margin-bottom: 4px; font-size: 14px; color: #666; }
+  .sample {
+    display: inline-block;
+    font-family: "MoruoLigaTest";
+    font-size: 72px;
+    line-height: 1.2;
+    white-space: nowrap;
+    color: #2056ae;
+  }
+  .off {
+    font-variant-ligatures: none;
+    font-feature-settings: "liga" 0;
+  }
+  .on {
+    font-variant-ligatures: common-ligatures;
+    font-feature-settings: "liga" 1;
+  }
+  #status {
+    margin-top: 28px;
+    padding: 12px 14px;
+    border-radius: 6px;
+    background: #f3f6fb;
+    font-size: 16px;
+  }
+  code { background: #eef2f7; padding: 2px 5px; border-radius: 4px; }
+</style>
+</head>
+<body>
+  <h1>沫若工大行书 / liga 测试</h1>
+  <p>触发串：<code>浙江工业大学</code>。启用标准连字后会替换为横版标志。</p>
+  <p>不要在前面加 U+F8FF：它属于 Common 脚本，浏览器和 Word 会把它与汉字拆成不同的 shaping run，因此无法触发跨 run 连字。</p>
+
+  <div class="row">
+    <div class="label">liga off</div>
+    <div id="off" class="sample off">浙江工业大学</div>
+  </div>
+
+  <div class="row">
+    <div class="label">liga on</div>
+    <div id="on" class="sample on">浙江工业大学</div>
+  </div>
+
+  <div class="row">
+    <div class="label">U+F8FF 单独显示校徽</div>
+    <div id="badge" class="sample on">&#xF8FF;</div>
+  </div>
+
+  <div id="status">正在加载字体并测量宽度…</div>
+
+<script>
+  const off = document.getElementById('off');
+  const on = document.getElementById('on');
+  const status = document.getElementById('status');
+
+  Promise.all([
+    document.fonts.load('72px "MoruoLigaTest"'),
+    document.fonts.ready,
+  ]).then(() => {
+    requestAnimationFrame(() => {
+      const offWidth = off.getBoundingClientRect().width;
+      const onWidth = on.getBoundingClientRect().width;
+      // 未连字约 6em，连字后约 4.1em
+      const passed = onWidth < offWidth * 0.8;
+      status.textContent = `字体已加载：liga off = ${offWidth.toFixed(1)} px，liga on = ${onWidth.toFixed(1)} px` +
+        (passed ? " —— 通过：连字生效" : " —— 失败：连字未生效");
+      status.style.background = passed ? "#e8f6ec" : "#fdecec";
+    });
+  }).catch((error) => {
+    status.textContent = "字体加载失败：" + error;
+    status.style.background = "#fdecec";
+  });
+</script>
+</body>
+</html>
