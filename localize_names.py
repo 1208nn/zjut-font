@@ -17,5 +17,9 @@ for fn in (TTF, OTF):
         ):
             name.setName(value, nid, 3, 1, lang)
     f['head'].fontRevision = float(VERSION)
-    f['OS/2'].achVendID = VENDOR
+    o = f['OS/2']
+    o.achVendID = VENDOR
+    # Word 依据代码页范围判断字体能否作为中文（东亚）字体：936 简体 / 950 繁体
+    o.ulCodePageRange1 |= (1 << 18) | (1 << 20)
+    o.fsSelection |= 0x40  # REGULAR
     f.save(fn)
