@@ -1,3 +1,7 @@
+languagesystem DFLT dflt;
+languagesystem latn dflt;
+languagesystem hani dflt;
+
 feature liga {
     # 校徽字符 + 浙江工业大学 -> 横版标志
     sub uniF8FF uni6D59 uni6C5F uni5DE5 uni4E1A uni5927 uni5B66 by badge;
