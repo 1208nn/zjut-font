@@ -10,7 +10,7 @@
 | --- | --- |
 | 字体名 | 沫若工大行书 |
 | PostScript 名 | MoruoGongdaXingshu-Regular |
-| 版本 | 1.4 |
+| 版本 | 1.5 |
 | 字重 | Regular |
 | 成品 | `MoruoGongdaXingshu-Regular.ttf` / `.otf` |
 | 书写 | 郭沫若 |
@@ -29,9 +29,17 @@
 | 空格 / 不断行空格 / 全角空格 | U+0020 / U+00A0 / U+3000 | 无轮廓，宽度 500 / 500 / 1000 |
 | 校徽 | U+F8FF | 私用区，与苹果 logo 相同码位 |
 
-7 个字形、3 个空白字符，共 12 个码位。`業`、`學` 目前复用简体轮廓，不包含繁体字形本身。
+7 个有码位的字形、3 个空白字符，共 12 个码位；另有 1 个未编码的连字字形（横版标志）。`業`、`學` 目前复用简体轮廓，不包含繁体字形本身。
 
 U+F8FF 是苹果系统用于显示 Apple logo 的私用区码位；本字体在该位置放的是校徽，只有使用本字体时才会显示校徽，其他字体仍可能显示苹果 logo 或方框。
+
+## 连字
+
+输入校徽字符（U+F8FF）后紧接「浙江工业大学」，会通过 `liga` 替换为 [`badge.svg`](badge.svg) 的完整横版标志（校徽 + 中文 + 英文）。
+
+![横版标志](badge.svg)
+
+Word 中需启用标准连字：**字体 → 高级 → 连字 → 标准**。未启用时显示为“校徽 + 浙江工业大学”。
 
 字体只包含这些字形和空白字符，不含拉丁字母、数字和标点；缺字时请设置回退字体。
 
@@ -69,6 +77,7 @@ uv run --with fonttools python make_chars.py
 uv run --with fonttools python prepare_logo.py
 ffpython build_font.py
 uv run --with fonttools python localize_names.py
+uv run --with fonttools python add_liga.py
 uv run --with pillow python render_sample.py
 ```
 

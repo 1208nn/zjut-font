@@ -1,4 +1,5 @@
 import json
+import xml.etree.ElementTree as ET
 
 import fontforge
 
@@ -43,6 +44,16 @@ logo = f.createChar(0xF8FF, 'uniF8FF')
 logo.importOutlines('chars/logo.svg')
 logo.transform((0.9, 0, 0, 0.9, 50, 88))  # 900x900，顶部 880、底部 -20
 logo.width = 1000
+
+# 横版标志（校徽 + 中英文），作为 liga 的输出字形，不单独编码
+root = ET.parse('chars/badge.svg').getroot()
+bw = float(root.get('width').replace('mm', ''))
+bh = float(root.get('height').replace('mm', ''))
+badge = f.createChar(-1, 'badge')
+badge.importOutlines('chars/badge.svg')
+a = (900.0 / bh) / (1000.0 / max(bw, bh))
+badge.transform((a, 0, 0, a, 0, TOP - f.ascent * a))
+badge.width = round(bw * 900.0 / bh)
 
 # 空白字符没有轮廓，只需要字宽：半角、不断行、全角
 for code, width, name in ((0x20, 500, 'space'), (0xA0, 500, 'uni00A0'), (0x3000, 1000, 'uni3000')):

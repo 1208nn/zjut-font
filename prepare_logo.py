@@ -66,11 +66,14 @@ def fix_evenodd(d):
         fixed.append(reverse(ops) if depth % 2 else ops)
     return to_path(fixed)
 
-tree = ET.parse('zjut-logo.svg')
-for path in tree.getroot().iter(f'{{{SVG}}}path'):
-    style = path.get('style', '')
-    if 'fill-rule:evenodd' in style:
-        path.set('d', fix_evenodd(path.get('d')))
-        path.set('style', style.replace('fill-rule:evenodd', 'fill-rule:nonzero'))
-tree.write('chars/logo.svg', encoding='utf-8', xml_declaration=True)
-print('ok')
+def prepare(src, dst):
+    tree = ET.parse(src)
+    for path in tree.getroot().iter(f'{{{SVG}}}path'):
+        style = path.get('style', '')
+        if 'fill-rule:evenodd' in style:
+            path.set('d', fix_evenodd(path.get('d')))
+            path.set('style', style.replace('fill-rule:evenodd', 'fill-rule:nonzero'))
+    tree.write(dst, encoding='utf-8', xml_declaration=True)
+
+prepare('zjut-logo.svg', 'chars/logo.svg')
+prepare('badge.svg', 'chars/badge.svg')
