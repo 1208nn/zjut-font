@@ -37,6 +37,11 @@ for simp, trad in (('业', '業'), ('学', '學')):
 
 f.selection.all()
 f.removeOverlap()
+
+# 空白字符没有轮廓，只需要字宽：半角、不断行、全角
+for code, width, name in ((0x20, 500, 'space'), (0xA0, 500, 'uni00A0'), (0x3000, 1000, 'uni3000')):
+    f.createChar(code, name).width = width
+
 f.generate(TTF)
 f.generate(OTF)
 f.save(SFD)
